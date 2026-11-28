@@ -44,7 +44,9 @@ class PedidoForm
                     ->label('Estado')
                     ->relationship('estadoPedido', 'nombre_estado')
                     ->required()
-                    ->visibleOn('edit'),
+                    ->visibleOn('edit')
+                    ->disableOptionWhen(fn (string $label, $record) =>
+                    $label === 'Cancelado' && ! auth()->user()->can('cancelar', $record)),
 
                 DateTimePicker::make('fecha_hora')
                     ->label('Fecha y hora')

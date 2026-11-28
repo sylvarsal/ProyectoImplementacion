@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+        UserSeeder::class,
         EstadoPedidoSeeder::class,
         EstadoProductoSeeder::class,
         ClienteSeeder::class,
@@ -24,9 +25,5 @@ class DatabaseSeeder extends Seeder
         DetallePedidoSeeder::class,
     ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
     }
 }
