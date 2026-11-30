@@ -6,7 +6,7 @@ use Filament\Widgets\ChartWidget;
 
 class PizzasPorSaborChart extends ChartWidget
 {
-    protected ?string $heading = 'Existencias por sabor de pizza';
+    protected ?string $heading = 'Ventas por sabor de pizza';
 
     protected function getData(): array
     {
