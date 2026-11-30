@@ -55,6 +55,23 @@ class PedidosTable
             ->defaultSort('fecha_hora', 'desc')
             ->actions([
                 EditAction::make(),
+                Action::make('preparar')
+                    ->label('Preparar')
+                    ->icon('heroicon-o-fire')
+                    ->color('warning')
+                    ->visible(fn ($record) => strtolower($record->estadoPedido->nombre_estado) === 'recibido')
+                    ->action(function ($record) {
+                        $estadoPreparacion = EstadoPedido::where('nombre_estado', 'En preparación')->first();
+                        if ($estadoPreparacion) {
+                            $record->update(['id_estado' => $estadoPreparacion->id_estado_pedido]);
+                            Notification::make()
+                                ->title('Pedido actualizado')
+                                ->body('El pedido se encuentra en preparación')
+                                ->success()
+                                ->send();
+                        }
+                    }),
+
                 Action::make('marcar_listo')
                     ->label('Marcar Listo')
                     ->icon('heroicon-o-check-circle')
